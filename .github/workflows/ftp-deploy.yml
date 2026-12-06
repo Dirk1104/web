@@ -50,8 +50,8 @@ jobs:
         if: always()
         run: |
           for u in http://dirkwouters.com/ http://www.dirkwouters.com/ https://dirkwouters.com/ https://www.dirkwouters.com/; do
-            res=$(curl -s -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' "$u"); rc=$?
-            final=$(curl -s -L -m 20 -o /tmp/body -w '%{http_code} %{url_effective}' "$u"); rc2=$?
+            rc=0; res=$(curl -s -m 20 -o /dev/null -w '%{http_code} %{redirect_url}' "$u") || rc=$?
+            rc2=0; final=$(curl -s -L -m 20 -o /tmp/body -w '%{http_code} %{url_effective}' "$u") || rc2=$?
             found=no; grep -qi "Connecting strategy, organisation and execution" /tmp/body && found=yes
             [ $rc -eq 60 ] && res="CERTIFICATE ERROR"
             echo "::notice title=Live check $u::first answer: $res (curl $rc)%0Aend result: $final (curl $rc2) - site found $found"

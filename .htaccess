@@ -3,10 +3,10 @@
     RewriteEngine On
 
     RewriteCond %{HTTP_HOST} ^www\.dirkwouters\.com$ [NC]
-    RewriteRule ^ https://dirkwouters.com%{REQUEST_URI} [L,R=302]
+    RewriteRule ^ https://dirkwouters.com%{REQUEST_URI} [L,R=301]
 
     RewriteCond %{HTTP_HOST} ^dirkwouters\.com$ [NC]
     RewriteCond %{HTTPS} !=on
     RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-    RewriteRule ^ https://dirkwouters.com%{REQUEST_URI} [L,R=302]
+    RewriteRule ^ https://dirkwouters.com%{REQUEST_URI} [L,R=301]
 </IfModule>
